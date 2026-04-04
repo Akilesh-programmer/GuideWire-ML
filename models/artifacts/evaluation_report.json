@@ -1,0 +1,312 @@
+{
+  "generated_at": "2026-04-01T15:31:27.095286",
+  "total_training_time_seconds": 1.55,
+  "gpu_used": true,
+  "tree_method": "gpu_hist",
+  "dataset": {
+    "path": "data/synthetic/claims_dataset.parquet",
+    "total_records": 12284,
+    "train_size": 8598,
+    "val_size": 1843,
+    "test_size": 1843,
+    "num_features": 35,
+    "feature_names": [
+      "disruption_type_encoded",
+      "hours_claimed",
+      "has_evidence",
+      "evidence_count",
+      "evidence_timeliness_min",
+      "distance_claim_vs_current_m",
+      "distance_claim_vs_trail_centroid_m",
+      "gps_accuracy_mean",
+      "gps_accuracy_std",
+      "location_ping_count_1h",
+      "location_ping_density_per_min",
+      "max_speed_kmh",
+      "movement_consistency_score",
+      "hour_of_day_sin",
+      "hour_of_day_cos",
+      "is_weekend",
+      "location_freshness_min",
+      "segment_encoded",
+      "work_hours",
+      "daily_earnings",
+      "order_capacity",
+      "shift_encoded",
+      "tier_encoded",
+      "weekly_premium",
+      "fraud_strike_count",
+      "is_claim_banned",
+      "total_claims_90d",
+      "approved_ratio",
+      "rejected_ratio",
+      "fraud_flag_count",
+      "avg_ai_score",
+      "days_since_last_claim",
+      "claims_last_7d",
+      "repeat_disruption_ratio",
+      "night_claim_ratio_30d"
+    ],
+    "class_distributions": {
+      "acceptance": {
+        "train_positive": 4379,
+        "train_negative": 4219,
+        "positive_rate": 0.5093
+      },
+      "rejection": {
+        "train_positive": 4213,
+        "train_negative": 4385,
+        "positive_rate": 0.49
+      },
+      "fraud": {
+        "train_positive": 1066,
+        "train_negative": 7532,
+        "positive_rate": 0.124
+      }
+    }
+  },
+  "models": {
+    "acceptance": {
+      "version": "es-ai-accept-v1.0.0",
+      "hyperparameters": {
+        "tree_method": "gpu_hist",
+        "n_estimators": 300,
+        "max_depth": 6,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "eval_metric": "auc",
+        "early_stopping_rounds": 20,
+        "random_state": 42,
+        "verbosity": 0,
+        "use_label_encoder": false
+      },
+      "metrics": {
+        "accuracy": 0.9202,
+        "precision": 0.9342,
+        "recall": 0.905,
+        "specificity": 0.9357,
+        "npv": 0.907,
+        "f1_score": 0.9194,
+        "mcc": 0.8409,
+        "auc_roc": 0.9643,
+        "auc_pr": 0.9566,
+        "log_loss": 0.2136,
+        "brier_score": 0.0579,
+        "confusion_matrix": {
+          "TP": 838,
+          "TN": 858,
+          "FP": 59,
+          "FN": 88
+        },
+        "classification_report": {
+          "0": {
+            "precision": 0.9069767441860465,
+            "recall": 0.935659760087241,
+            "f1-score": 0.9210950080515298,
+            "support": 917.0
+          },
+          "1": {
+            "precision": 0.9342251950947603,
+            "recall": 0.9049676025917927,
+            "f1-score": 0.9193636862314866,
+            "support": 926.0
+          },
+          "accuracy": 0.9202387411828541,
+          "macro avg": {
+            "precision": 0.9206009696404034,
+            "recall": 0.9203136813395169,
+            "f1-score": 0.9202293471415082,
+            "support": 1843.0
+          },
+          "weighted avg": {
+            "precision": 0.9206675013979125,
+            "recall": 0.9202387411828541,
+            "f1-score": 0.9202251198229026,
+            "support": 1843.0
+          }
+        },
+        "test_samples": 1843,
+        "positive_samples": 926,
+        "negative_samples": 917
+      },
+      "top_features": {
+        "avg_ai_score": 0.5999,
+        "evidence_timeliness_min": 0.203,
+        "approved_ratio": 0.0323,
+        "location_freshness_min": 0.0268,
+        "has_evidence": 0.018,
+        "rejected_ratio": 0.0134,
+        "gps_accuracy_mean": 0.013,
+        "total_claims_90d": 0.0121,
+        "days_since_last_claim": 0.0111,
+        "location_ping_count_1h": 0.0089
+      },
+      "calibration_method": "isotonic"
+    },
+    "rejection": {
+      "version": "es-ai-reject-v1.0.0",
+      "hyperparameters": {
+        "tree_method": "gpu_hist",
+        "n_estimators": 300,
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "scale_pos_weight": 1.0408260147163542,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "eval_metric": "auc",
+        "early_stopping_rounds": 20,
+        "random_state": 42,
+        "verbosity": 0,
+        "use_label_encoder": false
+      },
+      "metrics": {
+        "accuracy": 0.9181,
+        "precision": 0.8962,
+        "recall": 0.9442,
+        "specificity": 0.8924,
+        "npv": 0.942,
+        "f1_score": 0.9196,
+        "mcc": 0.8374,
+        "auc_roc": 0.9629,
+        "auc_pr": 0.9585,
+        "log_loss": 0.2187,
+        "brier_score": 0.0597,
+        "confusion_matrix": {
+          "TP": 863,
+          "TN": 829,
+          "FP": 100,
+          "FN": 51
+        },
+        "classification_report": {
+          "0": {
+            "precision": 0.9420454545454545,
+            "recall": 0.8923573735199138,
+            "f1-score": 0.9165284687672748,
+            "support": 929.0
+          },
+          "1": {
+            "precision": 0.8961578400830738,
+            "recall": 0.9442013129102844,
+            "f1-score": 0.9195524773574854,
+            "support": 914.0
+          },
+          "accuracy": 0.9180683667932719,
+          "macro avg": {
+            "precision": 0.9191016473142641,
+            "recall": 0.9182793432150991,
+            "f1-score": 0.9180404730623801,
+            "support": 1843.0
+          },
+          "weighted avg": {
+            "precision": 0.9192883847578169,
+            "recall": 0.9180683667932719,
+            "f1-score": 0.9180281670046337,
+            "support": 1843.0
+          }
+        },
+        "test_samples": 1843,
+        "positive_samples": 914,
+        "negative_samples": 929
+      },
+      "top_features": {
+        "avg_ai_score": 0.4593,
+        "evidence_timeliness_min": 0.2167,
+        "approved_ratio": 0.0366,
+        "location_freshness_min": 0.0344,
+        "has_evidence": 0.0287,
+        "rejected_ratio": 0.0271,
+        "gps_accuracy_mean": 0.0163,
+        "total_claims_90d": 0.0149,
+        "days_since_last_claim": 0.0137,
+        "location_ping_count_1h": 0.0132
+      },
+      "calibration_method": "isotonic"
+    },
+    "fraud": {
+      "version": "es-ai-fraud-v1.0.0",
+      "hyperparameters": {
+        "tree_method": "gpu_hist",
+        "n_estimators": 500,
+        "max_depth": 7,
+        "learning_rate": 0.03,
+        "subsample": 0.7,
+        "colsample_bytree": 0.7,
+        "scale_pos_weight": 7.065666041275797,
+        "reg_alpha": 0.3,
+        "reg_lambda": 2.0,
+        "eval_metric": "aucpr",
+        "early_stopping_rounds": 30,
+        "random_state": 42,
+        "verbosity": 0,
+        "use_label_encoder": false
+      },
+      "metrics": {
+        "accuracy": 0.9528,
+        "precision": 0.7518,
+        "recall": 0.9258,
+        "specificity": 0.9566,
+        "npv": 0.9891,
+        "f1_score": 0.8297,
+        "mcc": 0.8085,
+        "auc_roc": 0.9774,
+        "auc_pr": 0.9038,
+        "log_loss": 0.1144,
+        "brier_score": 0.0318,
+        "confusion_matrix": {
+          "TP": 212,
+          "TN": 1544,
+          "FP": 70,
+          "FN": 17
+        },
+        "classification_report": {
+          "0": {
+            "precision": 0.9891095451633568,
+            "recall": 0.9566294919454771,
+            "f1-score": 0.9725984251968504,
+            "support": 1614.0
+          },
+          "1": {
+            "precision": 0.75177304964539,
+            "recall": 0.925764192139738,
+            "f1-score": 0.8297455968688845,
+            "support": 229.0
+          },
+          "accuracy": 0.9527943570265871,
+          "macro avg": {
+            "precision": 0.8704412974043734,
+            "recall": 0.9411968420426076,
+            "f1-score": 0.9011720110328674,
+            "support": 1843.0
+          },
+          "weighted avg": {
+            "precision": 0.9596195519600934,
+            "recall": 0.9527943570265871,
+            "f1-score": 0.954848399322133,
+            "support": 1843.0
+          }
+        },
+        "test_samples": 1843,
+        "positive_samples": 229,
+        "negative_samples": 1614
+      },
+      "top_features": {
+        "gps_accuracy_mean": 0.3851,
+        "avg_ai_score": 0.232,
+        "location_ping_count_1h": 0.0693,
+        "movement_consistency_score": 0.0622,
+        "location_ping_density_per_min": 0.0458,
+        "evidence_timeliness_min": 0.037,
+        "max_speed_kmh": 0.0279,
+        "fraud_flag_count": 0.0209,
+        "location_freshness_min": 0.0119,
+        "approved_ratio": 0.0082
+      },
+      "calibration_method": "sigmoid"
+    }
+  }
+}
