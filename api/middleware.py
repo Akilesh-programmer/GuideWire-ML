@@ -13,11 +13,10 @@ def setup_middleware(app: FastAPI, cors_origins: list[str] | None = None):
     """Register all middleware on the FastAPI app."""
 
     # CORS
-    origins = cors_origins or ["http://localhost:3000", "http://localhost:5000"]
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=origins,
-        allow_credentials=True,
+        allow_origins=["*"],
+        allow_credentials=False,
         allow_methods=["*"],
         allow_headers=["*"],
     )
